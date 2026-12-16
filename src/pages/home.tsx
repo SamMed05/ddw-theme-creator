@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { Link } from "react-router"
 import { IoIosImage, IoIosImages } from "react-icons/io"
+import { FiEdit } from "react-icons/fi"
 import { GoArrowRight } from "react-icons/go"
 import AppStore from "../stores/app"
 
@@ -46,6 +47,14 @@ export default function Home() {
                         <GoArrowRight className="option-icon" />
                         <img className="option-image-small" src={`${import.meta.env.BASE_URL}icon.png`} />
                         <div className="option-text">Convert .heic file to .ddw file</div>
+                    </Link>
+                </li>
+                <li className="option hover-fade">
+                    <Link to="/create?option=4" onClick={onOptionClick}>
+                        <FiEdit className="option-icon" />
+                        <GoArrowRight className="option-icon" />
+                        <img className="option-image-small" src={`${import.meta.env.BASE_URL}icon.png`} />
+                        <div className="option-text">Edit existing .ddw file</div>
                     </Link>
                 </li>
             </ul>

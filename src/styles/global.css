@@ -138,6 +138,11 @@ body {
     padding: 0.5rem;
 }
 
+.content-text-field-credits {
+    margin-left: 0.5rem;
+    flex: 1;
+}
+
 .content-button {
     font: inherit;
     font-size: 1.1rem;
@@ -191,7 +196,20 @@ body {
     min-height: calc(100px + 0.5rem);
 }
 
+.thumbnail-sortable {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    width: 100%;
+    min-height: calc(100px + 0.5rem);
+}
+
 .minimize {
+    min-height: 0;
+}
+
+.minimize .thumbnail-sortable {
     min-height: 0;
 }
 
@@ -256,6 +274,11 @@ body {
 .thumbnail-placeholder {
     border: 2px dashed #DDD;
     width: 100px;
+    height: 100px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    box-sizing: border-box;
+    flex-shrink: 0;
     opacity: 0.5;
 }
 

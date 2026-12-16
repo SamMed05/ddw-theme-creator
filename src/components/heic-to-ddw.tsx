@@ -115,6 +115,10 @@ const ConvertHeicToDdw = () => {
 
     const sortableProps = {
         group: "images",
+        className: "thumbnail-sortable",
+        animation: 150,
+        invertSwap: true,
+        swapThreshold: 0.65,
         onChoose: () => { setHoverFlag(""); setDragFlag(" dragging") },
         onUnchoose: () => { setHoverFlag(" hover-fade-no-pointer"); setDragFlag("") },
         ghostClass: "thumbnail-placeholder",
@@ -138,7 +142,7 @@ const ConvertHeicToDdw = () => {
                 Then drag the extracted images into their proper categories. <br />
                 Not all images must be included, but there must be at least one day image and one night image.
             </div>
-            {imageData.length > 0 ? null : <HeicDropzone onDrop={file => { if (file) extractImages(file) }} />}
+            {imageData.length > 0 ? null : <HeicDropzone onDrop={file => { if (file) extractImages(file) }} onReject={() => setHeicErrorFlag(" visible")} />}
             <div className={"content-block" + heicErrorFlag}>
                 <span className="error-text">Error: There was a problem with the .heic file. Try again or select another file.</span>
             </div>
